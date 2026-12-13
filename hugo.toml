@@ -1,0 +1,170 @@
+#
+# =========================================================================
+#
+#   Copyright (c) 2026 Arxila OSS (https://arxila.io)
+#
+#   Licensed under the Apache License, Version 2.0 (the "License");
+#   you may not use this file except in compliance with the License.
+#   You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#   Unless required by applicable law or agreed to in writing, software
+#   distributed under the License is distributed on an "AS IS" BASIS,
+#   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+#   implied. See the License for the specific language governing
+#   permissions and limitations under the License.
+#
+# =========================================================================
+#
+
+# The aiplam website (https://aiplam.arxila.io): the documentation of aiplam, from a checkout of the aiplam repository
+# at ../aiplam (a sibling clone locally; in CI, checked out at the latest release's tag), presented with the Arxila
+# site theme. The documentation lives in the aiplam repository, never here: see README.md.
+
+baseURL = "https://aiplam.arxila.io/"
+title = "aiplam"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+enableRobotsTXT = false
+
+[module]
+[[module.imports]]
+path = "arxila.io/site-theme"
+
+[params]
+tagline = "AI Playbook Manager"
+# The logo is aiplam's own (docs/images/, mounted below); the icons are made from it by scripts/make-icons.py.
+logo = "images/aiplam-logo-small.svg"
+favicon = "icons/favicon.ico"
+faviconSVG = "icons/favicon.svg"
+appleTouchIcon = "icons/apple-touch-icon.png"
+# Set by the build from the tag of the aiplam release being presented: HUGO_PARAMS_VERSION, HUGO_PARAMS_REPOSITORY_REF.
+version = ""
+footer = "aiplam is open-source software by [Arxila OSS](https://arxila.io), distributed under the [Apache License 2.0](https://github.com/arxila/aiplam/blob/HEAD/LICENSE.txt)."
+
+[params.repository]
+url = "https://github.com/arxila/aiplam"
+ref = "HEAD"   # local builds: the default branch (aiplam has no main)
+dir = "../aiplam"
+assets = "_repository"
+
+# URLs: the documentation's pages at /<page>/ (docs/concepts.md is /concepts/, docs/cookbook/monorepo.md is
+# /cookbook/monorepo/), its index (docs/README.md) at /docs/, the security policy at /security/ and the example
+# playbooks (testdata/README.md) at /example-playbooks/.
+[permalinks.page]
+docs = "/:sections[1:]/:contentbasename/"
+[permalinks.section]
+docs = "/:sections[1:]/"
+[[cascade]]
+url = "/docs/"
+[cascade.target]
+path = "/docs"
+[[cascade]]
+url = "/example-playbooks/"
+[cascade.target]
+path = "/testdata"
+
+# The menus: Docs in the header; the documentation's pages, in reading order, in the sidebar.
+[[menus.main]]
+name = "Docs"
+pageRef = "/docs"
+weight = 10
+
+[[menus.docs]]
+name = "Overview"
+pageRef = "/docs"
+weight = 10
+[[menus.docs]]
+name = "Install"
+pageRef = "/docs/install"
+weight = 20
+[[menus.docs]]
+name = "Quick start"
+pageRef = "/docs/quick-start"
+weight = 30
+[[menus.docs]]
+name = "Concepts"
+pageRef = "/docs/concepts"
+weight = 40
+[[menus.docs]]
+name = "Agents in detail"
+pageRef = "/docs/agents-in-detail"
+weight = 50
+[[menus.docs]]
+name = "How it works"
+pageRef = "/docs/how-it-works"
+weight = 60
+[[menus.docs]]
+name = "Clean by design"
+pageRef = "/docs/clean-by-design"
+weight = 70
+[[menus.docs]]
+name = "Reference"
+pageRef = "/docs/reference"
+weight = 80
+identifier = "reference"
+[[menus.docs]]
+name = "Commands"
+pageRef = "/docs/reference/commands"
+parent = "reference"
+weight = 10
+[[menus.docs]]
+name = "Configuration files"
+pageRef = "/docs/reference/configuration"
+parent = "reference"
+weight = 20
+[[menus.docs]]
+name = "Colors and exit codes"
+pageRef = "/docs/reference/output"
+parent = "reference"
+weight = 30
+[[menus.docs]]
+name = "Example playbooks"
+pageRef = "/testdata"
+weight = 90
+[[menus.docs]]
+name = "Security"
+pageRef = "/security"
+weight = 100
+
+# The content folder mirrors the aiplam repository, so that links between its Markdown files work as on GitHub
+# (the theme's README, "Mounting a repository"): docs/ is content/docs/, SECURITY.md is content/security.md, and each
+# README.md is its folder's page. content/ itself holds only the home page, the one page that is the site's own.
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "../aiplam/docs/images"
+target = "static/images"
+files = ["aiplam-logo.svg", "aiplam-logo-small.svg"]
+[[module.mounts]]
+source = "../aiplam/docs"
+target = "content/docs"
+files = ["! **README.md", "! images/**"]
+[[module.mounts]]
+source = "../aiplam/docs/README.md"
+target = "content/docs/_index.md"
+[[module.mounts]]
+source = "../aiplam/docs/reference/README.md"
+target = "content/docs/reference/_index.md"
+[[module.mounts]]
+source = "../aiplam/docs/cookbook/README.md"
+target = "content/docs/cookbook/_index.md"
+[[module.mounts]]
+source = "../aiplam/SECURITY.md"
+target = "content/security.md"
+[[module.mounts]]
+source = "../aiplam/testdata/README.md"
+target = "content/testdata/_index.md"
+# The repository's files, for links and images to files that are not pages: nothing of them is published but the
+# images pages show. Agent files, build output and git's own files are left out.
+[[module.mounts]]
+source = "../aiplam"
+target = "assets/_repository"
+files = [
+  "! .git/**", "! dist/**", "! dist.new/**", "! dist.old/**", "! aiplam", "! aiplam.exe",
+  "! AGENTS.md", "! CLAUDE.md", "! .agents/**", "! .aiplam/**", "! .claude/**", "! .junie/**", "! .cursor/**",
+]

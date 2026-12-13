@@ -1,0 +1,21 @@
+# Hugo's output
+/public/
+/resources/
+.hugo_build.lock
+
+# Operating system and editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Agent instructions, configuration, skill links and local reports: never committed
+# (block from danielfernandez-ai-playbook, templates/project-gitignore)
+AGENTS.md
+CLAUDE.md
+.agents/
+.aiplam/
+.claude/
+.junie/
+.cursor/

@@ -1,0 +1,116 @@
+#
+# =========================================================================
+#
+#   Copyright (c) 2026 Arxila OSS (https://arxila.io)
+#
+#   Licensed under the Apache License, Version 2.0 (the "License");
+#   you may not use this file except in compliance with the License.
+#   You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#   Unless required by applicable law or agreed to in writing, software
+#   distributed under the License is distributed on an "AS IS" BASIS,
+#   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+#   implied. See the License for the specific language governing
+#   permissions and limitations under the License.
+#
+# =========================================================================
+#
+
+# Builds the aiplam website from the aiplam repository at the tag of its latest release (or at the ref given), and
+# deploys it to GitHub Pages. On demand only, for now.
+
+name: Build and deploy site
+
+on:
+  workflow_dispatch:
+    inputs:
+      aiplam_ref:
+        description: 'aiplam tag or branch to present (empty: the latest release)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Hugo is downloaded from its GitHub release and checked against this checksum (of the release's
+  # hugo_<version>_linux-amd64.tar.gz, from its hugo_<version>_checksums.txt).
+  HUGO_VERSION: 0.172.2
+  HUGO_SHA256: 8f27e562529248dad36756f6f21a9b9564bf0bfa0e6e1c7157c35c8469e32980
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Choose the aiplam ref
+        id: ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_REF: ${{ inputs.aiplam_ref }}
+        run: |
+          ref="$INPUT_REF"
+          [ -n "$ref" ] || ref=$(gh api repos/arxila/aiplam/releases/latest --jq .tag_name)
+          # A tag or branch name only: it goes into a URL and a checkout.
+          printf '%s' "$ref" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]*$' || { echo "invalid ref: $ref" >&2; exit 1; }
+          echo "aiplam ref: $ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      # Side by side, as locally: the site in aiplam-site/, aiplam in aiplam/ (hugo.toml mounts ../aiplam).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: aiplam-site
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: arxila/aiplam
+          ref: ${{ steps.ref.outputs.ref }}
+          path: aiplam
+
+      # Go, for Hugo to fetch the theme (a Hugo module).
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: aiplam-site/go.mod
+          cache: false
+
+      - name: Install Hugo
+        run: |
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSLo "$RUNNER_TEMP/$archive" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$archive"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/hugo"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/hugo" hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Build
+        working-directory: aiplam-site
+        env:
+          HUGO_PARAMS_VERSION: ${{ steps.ref.outputs.ref }}
+          HUGO_PARAMS_REPOSITORY_REF: ${{ steps.ref.outputs.ref }}
+        run: |
+          hugo --panicOnWarning --gc --destination "$RUNNER_TEMP/public"
+          # The aiplam ref presented, for a later check of whether a newer release needs a rebuild.
+          printf '%s\n' "$HUGO_PARAMS_VERSION" > "$RUNNER_TEMP/public/version.txt"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
