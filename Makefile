@@ -24,11 +24,15 @@
 HUGO ?= hugo
 THEME ?= ../arxila-org/sites/site-theme
 
-.PHONY: build serve serve-theme icons clean
+.PHONY: build check serve serve-theme cards clean
 
 # The site into public/, as CI builds it (any warning fails the build: a broken link, a missing anchor...).
-build:
+build: check
 	$(HUGO) --panicOnWarning --gc --cleanDestinationDir
+
+# Every command of the home page must be in aiplam's README.md or docs/ (scripts/check-home.py).
+check:
+	python3 scripts/check-home.py
 
 # A preview at http://localhost:1313, rebuilt on every change here or in ../aiplam.
 serve:
@@ -38,9 +42,9 @@ serve:
 serve-theme:
 	HUGO_MODULE_REPLACEMENTS="arxila.io/site-theme -> $(abspath $(THEME))" $(HUGO) server --panicOnWarning
 
-# The icons (static/icons/) from aiplam's logo (../aiplam/docs/images/), after it changes. macOS only (sips).
-icons:
-	python3 scripts/make-icons.py
+# The link preview images (static/cards/), from scripts/cards.toml: drawn by Chrome or Chromium, with no window.
+cards:
+	python3 scripts/make-cards.py
 
 clean:
 	rm -rf public resources .hugo_build.lock

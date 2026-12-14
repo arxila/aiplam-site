@@ -91,6 +91,10 @@ jobs:
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
+      - name: Check the home page's commands
+        working-directory: aiplam-site
+        run: python3 scripts/check-home.py ../aiplam
+
       - name: Build
         working-directory: aiplam-site
         env:

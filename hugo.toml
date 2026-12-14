@@ -31,13 +31,21 @@ enableRobotsTXT = false
 [[module.imports]]
 path = "arxila.io/site-theme"
 
+# Attributes on blocks ({.lead} on the line after a paragraph), for the home page's lead and cards. aiplam's docs
+# hold no such lines, so this changes nothing in them.
+[markup.goldmark.parser.attribute]
+block = true
+
 [params]
 tagline = "AI Playbook Manager"
-# The logo is aiplam's own (docs/images/, mounted below); the icons are made from it by scripts/make-icons.py.
+description = "aiplam links the skills, subagents, commands and rules of AI playbooks into the folders where coding agents read them."
+# The logo and the icons are aiplam's own artwork (artwork/logo-<date>/ in aiplam, mounted below).
 logo = "images/aiplam-logo-small.svg"
 favicon = "icons/favicon.ico"
 faviconSVG = "icons/favicon.svg"
 appleTouchIcon = "icons/apple-touch-icon.png"
+# The link preview image of pages without their own (static/cards/<page path>.png, made by scripts/make-cards.py).
+card = "cards/aiplam.png"
 # Set by the build from the tag of the aiplam release being presented: HUGO_PARAMS_VERSION, HUGO_PARAMS_REPOSITORY_REF.
 version = ""
 footer = "aiplam is open-source software by [Arxila OSS](https://arxila.io), distributed under the [Apache License 2.0](https://github.com/arxila/aiplam/blob/HEAD/LICENSE.txt)."
@@ -49,8 +57,9 @@ dir = "../aiplam"
 assets = "_repository"
 
 # URLs: the documentation's pages at /<page>/ (docs/concepts.md is /concepts/, docs/cookbook/monorepo.md is
-# /cookbook/monorepo/), its index (docs/README.md) at /docs/, the security policy at /security/ and the example
-# playbooks (testdata/README.md) at /example-playbooks/.
+# /cookbook/monorepo/), its index (docs/README.md) at /docs/, and the example playbooks (testdata/README.md) at
+# /example-playbooks/. The security policy (SECURITY.md) is not a page: it belongs where issues are reported, so links
+# to it lead to GitHub.
 [permalinks.page]
 docs = "/:sections[1:]/:contentbasename/"
 [permalinks.section]
@@ -63,6 +72,16 @@ path = "/docs"
 url = "/example-playbooks/"
 [cascade.target]
 path = "/testdata"
+# Link preview descriptions for the pages whose first paragraph does not describe them (the theme takes it by
+# default): the words of docs/README.md's list.
+[[cascade]]
+description = "aiplam's concepts: artifacts, playbooks, target folders, profiles, managed folders."
+[cascade.target]
+path = "/docs/concepts"
+[[cascade]]
+description = "aiplam's reference: commands, configuration files, colors, exit codes."
+[cascade.target]
+path = "/docs/reference"
 
 # The menus: Docs in the header; the documentation's pages, in reading order, in the sidebar.
 [[menus.main]]
@@ -99,6 +118,51 @@ name = "Clean by design"
 pageRef = "/docs/clean-by-design"
 weight = 70
 [[menus.docs]]
+name = "Cookbook"
+pageRef = "/docs/cookbook"
+weight = 75
+identifier = "cookbook"
+[[menus.docs]]
+name = "Company and team"
+pageRef = "/docs/cookbook/company-and-team"
+parent = "cookbook"
+weight = 10
+[[menus.docs]]
+name = "Updating playbooks"
+pageRef = "/docs/cookbook/updating-playbooks"
+parent = "cookbook"
+weight = 20
+[[menus.docs]]
+name = "Switching clients"
+pageRef = "/docs/cookbook/switching-clients"
+parent = "cookbook"
+weight = 30
+[[menus.docs]]
+name = "Monorepo"
+pageRef = "/docs/cookbook/monorepo"
+parent = "cookbook"
+weight = 40
+[[menus.docs]]
+name = "Using several agents"
+pageRef = "/docs/cookbook/using-several-agents"
+parent = "cookbook"
+weight = 50
+[[menus.docs]]
+name = "Sharing configuration"
+pageRef = "/docs/cookbook/sharing-configuration"
+parent = "cookbook"
+weight = 60
+[[menus.docs]]
+name = "Agent formats"
+pageRef = "/docs/cookbook/agent-formats"
+parent = "cookbook"
+weight = 70
+[[menus.docs]]
+name = "Adopting playbooks"
+pageRef = "/docs/cookbook/adopting-playbooks"
+parent = "cookbook"
+weight = 80
+[[menus.docs]]
 name = "Reference"
 pageRef = "/docs/reference"
 weight = 80
@@ -122,14 +186,10 @@ weight = 30
 name = "Example playbooks"
 pageRef = "/testdata"
 weight = 90
-[[menus.docs]]
-name = "Security"
-pageRef = "/security"
-weight = 100
 
 # The content folder mirrors the aiplam repository, so that links between its Markdown files work as on GitHub
-# (the theme's README, "Mounting a repository"): docs/ is content/docs/, SECURITY.md is content/security.md, and each
-# README.md is its folder's page. content/ itself holds only the home page, the one page that is the site's own.
+# (the theme's README, "Mounting a repository"): docs/ is content/docs/, and each README.md is its folder's page.
+# content/ itself holds only the home page, the one page that is the site's own.
 [[module.mounts]]
 source = "content"
 target = "content"
@@ -137,13 +197,22 @@ target = "content"
 source = "static"
 target = "static"
 [[module.mounts]]
-source = "../aiplam/docs/images"
+source = "../aiplam/artwork/logo-20261213/svg"
 target = "static/images"
 files = ["aiplam-logo.svg", "aiplam-logo-small.svg"]
 [[module.mounts]]
+source = "../aiplam/artwork/logo-20261213/favicon.ico"
+target = "static/icons/favicon.ico"
+[[module.mounts]]
+source = "../aiplam/artwork/logo-20261213/svg/aiplam-logo-tile-small.svg"
+target = "static/icons/favicon.svg"
+[[module.mounts]]
+source = "../aiplam/artwork/logo-20261213/png/aiplam-logo-tile-square-256.png"
+target = "static/icons/apple-touch-icon.png"
+[[module.mounts]]
 source = "../aiplam/docs"
 target = "content/docs"
-files = ["! **README.md", "! images/**"]
+files = ["! **README.md"]
 [[module.mounts]]
 source = "../aiplam/docs/README.md"
 target = "content/docs/_index.md"
@@ -153,9 +222,6 @@ target = "content/docs/reference/_index.md"
 [[module.mounts]]
 source = "../aiplam/docs/cookbook/README.md"
 target = "content/docs/cookbook/_index.md"
-[[module.mounts]]
-source = "../aiplam/SECURITY.md"
-target = "content/security.md"
 [[module.mounts]]
 source = "../aiplam/testdata/README.md"
 target = "content/testdata/_index.md"

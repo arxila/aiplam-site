@@ -3,15 +3,20 @@
 Source of the [aiplam](https://github.com/arxila/aiplam) website, <https://aiplam.arxila.io>.
 
 **This repository holds no documentation.** The site presents the documentation of the aiplam repository (its
-`README.md`, `docs/`, `SECURITY.md` and `testdata/README.md`), as it is at aiplam's latest release, with the Arxila
-site theme (`arxila.io/site-theme`, in [arxila/arxila-org](https://github.com/arxila/arxila-org/tree/main/sites/site-theme)).
+`README.md`, `docs/` and `testdata/README.md`; links to `SECURITY.md` lead to GitHub), as it is at aiplam's latest
+release, with the Arxila site theme (`arxila.io/site-theme`, in [arxila/arxila-org](https://github.com/arxila/arxila-org/tree/main/sites/site-theme)).
 Every fact on the site comes from the aiplam repository, so that this repository could be removed one day without
 losing anything. What is here is presentation only:
 
 - [`hugo.toml`](hugo.toml): which files of aiplam are pages, their URLs, the menus, the site's parameters;
-- [`content/_index.md`](content/_index.md): the home page, the one page of the site that is not a file of aiplam;
-- `static/`: the icons (`static/icons/`, made from aiplam's logo by [`scripts/make-icons.py`](scripts/make-icons.py):
-  `make icons` after the logo changes), and the images of link previews (`static/cards/`);
+- [`content/_index.md`](content/_index.md): the home page, the one page of the site that is not a file of aiplam.
+  Its wording is its own, but its facts are aiplam's, and every command on it must be in aiplam's `README.md` or
+  `docs/`: [`scripts/check-home.py`](scripts/check-home.py) checks it (`make check`, run by `make build` and by both
+  repositories' CI);
+- `static/`: the images of link previews (`static/cards/`, made by [`scripts/make-cards.py`](scripts/make-cards.py)
+  from [`scripts/cards.toml`](scripts/cards.toml): `make cards` after a recipe's output or title changes; every line
+  a card shows must be in its page). The logo and the icons are aiplam's artwork (`artwork/` in aiplam), mounted by
+  `hugo.toml`;
 - [`go.mod`](go.mod) and `go.sum`: the theme's version;
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml): the build and deployment.
 
@@ -27,7 +32,8 @@ which makes it the way to preview documentation changes.
 make serve        # a preview at http://localhost:1313, rebuilt on every change here or in ../aiplam
 make build        # the site into public/, failing on any warning (a broken link, a missing anchor), as CI does
 make serve-theme  # the preview, with the theme from a clone of arxila-org next to this repository (../arxila-org)
-make icons        # the icons, from aiplam's logo (macOS)
+make check        # every command of the home page is in aiplam's README.md or docs/
+make cards        # the link preview images, drawn by Chrome or Chromium (CHROME=<its executable>)
 ```
 
 Links in the pages are checked by the theme: a link to a page or an anchor that does not exist, or to a file that is

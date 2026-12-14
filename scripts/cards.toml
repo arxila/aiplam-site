@@ -1,0 +1,139 @@
+# The link preview images, made by scripts/make-cards.py (make cards): for each, the image (under static/), the page
+# of aiplam it presents (its heading is the card's title, unless 'title' is given), the label next to the name, the
+# lines of real output it shows (they must be in that page's code blocks, in this order; "[...]" marks lines left out)
+# and the address shown at the bottom.
+
+[[card]]
+image = "cards/aiplam.png"
+page = "docs/quick-start.md"
+title = "aiplam: AI Playbook Manager"
+kind = "links AI playbooks into coding agents"
+url = "aiplam.arxila.io"
+lines = [
+  "Adding playbook acme (v1.2.0) from ~/Workspace/acme-ai-playbook to profile(s) 'default'",
+  "[...]",
+  "  + ~/.claude/skills/acme-deploy -> ~/Workspace/acme-ai-playbook/skills/acme-deploy",
+  "  + ~/.claude/skills/acme-review -> ~/Workspace/acme-ai-playbook/skills/acme-review",
+  "  + ~/.claude/agents/acme-reviewer.md -> ~/Workspace/acme-ai-playbook/subagents/acme-reviewer.md",
+  "  + ~/.claude/rules/acme-style.md -> ~/Workspace/acme-ai-playbook/rules/acme-style.md",
+  "Proceed? [y/N] y",
+  "Added acme (profile 'default').",
+]
+
+[[card]]
+image = "cards/cookbook/using-several-agents.png"
+page = "docs/cookbook/using-several-agents.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/using-several-agents/"
+lines = [
+  "$ aiplam add my ~/Workspace/my-playbook",
+  "[...]",
+  "  + ~/.claude/skills/my-commit -> ~/Workspace/my-playbook/skills/my-commit",
+  "  + ~/.claude/skills/my-review -> ~/Workspace/my-playbook/skills/my-review",
+  "  + ~/.agents/skills/my-commit -> ~/Workspace/my-playbook/skills/my-commit",
+  "  + ~/.agents/skills/my-review -> ~/Workspace/my-playbook/skills/my-review",
+  "  + ~/.claude/rules/my-style.md -> ~/Workspace/my-playbook/rules/my-style.md",
+  "Proceed? [y/N] y",
+]
+
+[[card]]
+image = "cards/cookbook/company-and-team.png"
+page = "docs/cookbook/company-and-team.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/company-and-team/"
+lines = [
+  "$ aiplam update acme --yes",
+  "Managed folder: ~ (user managed folder)",
+  "Updating playbook acme of profile 'default' (v1.1.0) from ~/Workspace/acme-ai-playbook",
+  "  - ~/.claude/skills/acme-style (broken link: its artifact no longer exists)",
+  "  + ~/.claude/skills/acme-logging -> ~/Workspace/acme-ai-playbook/skills/acme-logging",
+  "Updated acme (profile 'default').",
+]
+
+[[card]]
+image = "cards/cookbook/monorepo.png"
+page = "docs/cookbook/monorepo.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/monorepo/"
+lines = [
+  "$ aiplam profile switch discovery --yes",
+  "Managed folder: ~/Workspace/shop",
+  "Disabling 'checkout'; enabling 'discovery'",
+  "[...]",
+  "  + ~/Workspace/shop/.agents/skills/search-index -> ~/Workspace/shop/search/.agents/skills/search-index",
+  "  + ~/Workspace/shop/.claude/skills/search-index -> ~/Workspace/shop/search/.agents/skills/search-index",
+  "Enabled profiles: 'discovery'.",
+]
+
+[[card]]
+image = "cards/cookbook/switching-clients.png"
+page = "docs/cookbook/switching-clients.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/switching-clients/"
+lines = [
+  "$ aiplam profile switch common,globex --yes",
+  "Managed folder: ~ (user managed folder)",
+  "Disabling 'initech'; enabling 'globex'",
+  "  - ~/.claude/skills/initech-deploy (profile disabled)",
+  "  - ~/.claude/skills/initech-tickets (profile disabled)",
+  "  + ~/.claude/skills/globex-deploy -> ~/Workspace/globex-ai-playbook/skills/globex-deploy",
+  "Enabled profiles: 'common', 'globex'.",
+]
+
+[[card]]
+image = "cards/cookbook/updating-playbooks.png"
+page = "docs/cookbook/updating-playbooks.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/updating-playbooks/"
+lines = [
+  "$ git checkout -q v1.1.0",
+  "[...]",
+  "$ aiplam update",
+  "Managed folder: ~ (user managed folder)",
+  "Updating playbook acme of profile 'default' (v1.1.0) from ~/Workspace/acme-ai-playbook",
+  "  - ~/.claude/skills/acme-style (broken link: its artifact no longer exists)",
+  "  + ~/.claude/skills/acme-logging -> ~/Workspace/acme-ai-playbook/skills/acme-logging",
+  "Proceed? [y/N] y",
+]
+
+[[card]]
+image = "cards/cookbook/sharing-configuration.png"
+page = "docs/cookbook/sharing-configuration.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/sharing-configuration/"
+lines = [
+  "$ git clone -q ~/git-server/acme-ai-playbook.git",
+  "$ cd ~/src/webshop",
+  "$ aiplam profile enable default --yes",
+  "Managed folder: ~/src/webshop",
+  "Enabling 'default'",
+  "  + ~/src/webshop/.claude/skills/acme-security -> ~/src/acme-ai-playbook/skills/acme-security",
+  "  + ~/src/webshop/.claude/skills/acme-style -> ~/src/acme-ai-playbook/skills/acme-style",
+  "Enabled profiles: 'default'.",
+]
+
+[[card]]
+image = "cards/cookbook/adopting-playbooks.png"
+page = "docs/cookbook/adopting-playbooks.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/adopting-playbooks/"
+lines = [
+  "$ aiplam add acme ../acme-ai-playbook --yes",
+  "Managed folder: ~/Workspace/webshop",
+  "ERROR: acme-security (skills) of playbook acme (profile 'default'): '~/Workspace/webshop/.claude/skills/acme-security' already exists and is not a link (an identical copy of the artifact: it can be removed)",
+  "ERROR: acme-style (skills) of playbook acme (profile 'default'): '~/Workspace/webshop/.claude/skills/acme-style' already exists and is not a link (it differs from the artifact)",
+  "[...]",
+]
+
+[[card]]
+image = "cards/cookbook/agent-formats.png"
+page = "docs/cookbook/agent-formats.md"
+kind = "cookbook"
+url = "aiplam.arxila.io/cookbook/agent-formats/"
+lines = [
+  "$ aiplam add acme ../acme-ai-playbook --folder 'claude-agents:subagents/claude:acme-*.md' \\",
+  "[...]",
+  "  + ~/Workspace/webshop/.claude/agents/acme-reviewer.md -> ~/Workspace/acme-ai-playbook/subagents/claude/acme-reviewer.md",
+  "  + ~/Workspace/webshop/.github/agents/acme-reviewer.agent.md -> ~/Workspace/acme-ai-playbook/subagents/copilot/acme-reviewer.agent.md",
+  "  + ~/Workspace/webshop/.codex/agents/acme-reviewer.toml -> ~/Workspace/acme-ai-playbook/subagents/codex/acme-reviewer.toml",
+]
