@@ -73,15 +73,51 @@ url = "/example-playbooks/"
 [cascade.target]
 path = "/testdata"
 # Link preview descriptions for the pages whose first paragraph does not describe them (the theme takes it by
-# default): the words of docs/README.md's list.
+# default), mostly in the words of docs/README.md's list and docs/reference/README.md's.
+[[cascade]]
+description = "The documentation of aiplam: install, quick start, concepts, agents, how it works, cookbook and reference."
+[cascade.target]
+path = "/docs"
+[[cascade]]
+description = "Try aiplam in a minute with the example playbooks, in a folder of its own, and then with a real playbook."
+[cascade.target]
+path = "/docs/quick-start"
 [[cascade]]
 description = "aiplam's concepts: artifacts, playbooks, target folders, profiles, managed folders."
 [cascade.target]
 path = "/docs/concepts"
 [[cascade]]
+description = "How aiplam works: linking, Windows, keeping links in step, collisions, finding the managed folder, sharing, monorepos, editing by hand."
+[cascade.target]
+path = "/docs/how-it-works"
+[[cascade]]
+description = "aiplam only creates and removes its own links, only inside the managed folder, all or nothing, one command at a time."
+[cascade.target]
+path = "/docs/clean-by-design"
+[[cascade]]
+description = "aiplam recipes for real situations, each from the problem to the result, with the commands to run and their real output."
+[cascade.target]
+path = "/docs/cookbook"
+[[cascade]]
 description = "aiplam's reference: commands, configuration files, colors, exit codes."
 [cascade.target]
 path = "/docs/reference"
+[[cascade]]
+description = "Every aiplam command and its options, the selectors that name playbooks, and the profile subcommands."
+[cascade.target]
+path = "/docs/reference/commands"
+[[cascade]]
+description = "The files of aiplam's .aiplam folder, the migration from aiplam 1.0 and 1.1, and the paths in them."
+[cascade.target]
+path = "/docs/reference/configuration"
+[[cascade]]
+description = "When aiplam's output has colors and how to turn them off, and what its exit codes mean."
+[cascade.target]
+path = "/docs/reference/output"
+[[cascade]]
+description = "The example playbooks of the aiplam repository, each with a different layout, to try aiplam with."
+[cascade.target]
+path = "/testdata"
 
 # The menus: Docs in the header; the documentation's pages, in reading order, in the sidebar.
 [[menus.main]]

@@ -1,8 +1,8 @@
 ---
 title: aiplam
 description: >-
-  aiplam links the skills, subagents, commands and rules of AI playbooks, git repositories shared by a team, into the
-  folders where coding agents read them.
+  aiplam links the skills, subagents, commands and rules of AI playbooks, shared by organizations and teams, into the
+  folders where coding agents read them, without copying them.
 ---
 
 # aiplam: AI Playbook Manager
