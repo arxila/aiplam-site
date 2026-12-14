@@ -33,10 +33,10 @@ url = "aiplam.arxila.io/cookbook/using-several-agents/"
 lines = [
   "$ aiplam add my ~/Work/my-playbook",
   "[...]",
-  "  + ~/.claude/skills/my-commit-messages -> ~/Work/my-playbook/skills/my-commit-messages",
   "  + ~/.claude/skills/my-code-review -> ~/Work/my-playbook/skills/my-code-review",
-  "  + ~/.agents/skills/my-commit-messages -> ~/Work/my-playbook/skills/my-commit-messages",
+  "  + ~/.claude/skills/my-commit-messages -> ~/Work/my-playbook/skills/my-commit-messages",
   "  + ~/.agents/skills/my-code-review -> ~/Work/my-playbook/skills/my-code-review",
+  "  + ~/.agents/skills/my-commit-messages -> ~/Work/my-playbook/skills/my-commit-messages",
   "[...]",
   "Proceed? [y/N] y",
 ]
