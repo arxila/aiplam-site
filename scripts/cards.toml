@@ -1,87 +1,96 @@
 # The link preview images, made by scripts/make-cards.py (make cards): for each, the image (under static/), the page
 # of aiplam it presents (its heading is the card's title, unless 'title' is given), the label next to the name, the
-# lines of real output it shows (they must be in that page's code blocks, in this order; "[...]" marks lines left out)
-# and the address shown at the bottom.
+# caption under the title (what the card shows, for readers who do not know aiplam or playbooks), the lines of real
+# output it shows (they must be in that page's code blocks, in this order; "[...]" marks lines left out) and the
+# address shown in the header. Cards show skills, the kind most readers know, unless the recipe is about
+# another kind; a command whose options repeat shows each one on a line of its own, as its page does.
 
 [[card]]
 image = "cards/aiplam.png"
+caption = "A playbook is a shared set of skills for coding agents. aiplam links its skills into each agent's folders, instead of copying them."
 page = "docs/quick-start.md"
 title = "aiplam: AI Playbook Manager"
 kind = "links AI playbooks into coding agents"
 url = "aiplam.arxila.io"
 lines = [
-  "Adding playbook acme (v1.2.0) from ~/Workspace/acme-ai-playbook to profile(s) 'default'",
+  "Adding playbook acme (v1.2.0) from ~/Work/acme-ai-playbook to profile(s) 'default'",
   "[...]",
-  "  + ~/.claude/skills/acme-deploy -> ~/Workspace/acme-ai-playbook/skills/acme-deploy",
-  "  + ~/.claude/skills/acme-review -> ~/Workspace/acme-ai-playbook/skills/acme-review",
-  "  + ~/.claude/agents/acme-reviewer.md -> ~/Workspace/acme-ai-playbook/subagents/acme-reviewer.md",
-  "  + ~/.claude/rules/acme-style.md -> ~/Workspace/acme-ai-playbook/rules/acme-style.md",
+  "  + ~/.claude/skills/acme-deploy -> ~/Work/acme-ai-playbook/skills/acme-deploy",
+  "  + ~/.claude/skills/acme-review -> ~/Work/acme-ai-playbook/skills/acme-review",
+  "[...]",
   "Proceed? [y/N] y",
   "Added acme (profile 'default').",
 ]
 
 [[card]]
 image = "cards/cookbook/using-several-agents.png"
+caption = "One playbook of skills, linked into the folders of Claude Code and of the agents that read .agents/skills: one copy, every agent sees it."
 page = "docs/cookbook/using-several-agents.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/using-several-agents/"
 lines = [
-  "$ aiplam add my ~/Workspace/my-playbook",
+  "$ aiplam add my ~/Work/my-playbook",
   "[...]",
-  "  + ~/.claude/skills/my-commit -> ~/Workspace/my-playbook/skills/my-commit",
-  "  + ~/.claude/skills/my-review -> ~/Workspace/my-playbook/skills/my-review",
-  "  + ~/.agents/skills/my-commit -> ~/Workspace/my-playbook/skills/my-commit",
-  "  + ~/.agents/skills/my-review -> ~/Workspace/my-playbook/skills/my-review",
-  "  + ~/.claude/rules/my-style.md -> ~/Workspace/my-playbook/rules/my-style.md",
+  "  + ~/.claude/skills/my-commit-messages -> ~/Work/my-playbook/skills/my-commit-messages",
+  "  + ~/.claude/skills/my-code-review -> ~/Work/my-playbook/skills/my-code-review",
+  "  + ~/.agents/skills/my-commit-messages -> ~/Work/my-playbook/skills/my-commit-messages",
+  "  + ~/.agents/skills/my-code-review -> ~/Work/my-playbook/skills/my-code-review",
+  "[...]",
   "Proceed? [y/N] y",
 ]
 
 [[card]]
 image = "cards/cookbook/company-and-team.png"
+caption = "The company's playbook has a new version: aiplam updates the links to its skills, and leaves the team's playbook as it is."
 page = "docs/cookbook/company-and-team.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/company-and-team/"
 lines = [
   "$ aiplam update acme --yes",
   "Managed folder: ~ (user managed folder)",
-  "Updating playbook acme of profile 'default' (v1.1.0) from ~/Workspace/acme-ai-playbook",
+  "Updating playbook acme of profile 'default' (v1.1.0) from ~/Work/acme-ai-playbook",
   "  - ~/.claude/skills/acme-style (broken link: its artifact no longer exists)",
-  "  + ~/.claude/skills/acme-logging -> ~/Workspace/acme-ai-playbook/skills/acme-logging",
+  "  + ~/.claude/skills/acme-logging -> ~/Work/acme-ai-playbook/skills/acme-logging",
   "Updated acme (profile 'default').",
 ]
 
 [[card]]
 image = "cards/cookbook/monorepo.png"
+caption = "Each module of the monorepo keeps its own skills, and each area of work is a profile with the modules it needs: switching areas links only theirs."
 page = "docs/cookbook/monorepo.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/monorepo/"
 lines = [
-  "$ aiplam profile switch discovery --yes",
-  "Managed folder: ~/Workspace/shop",
-  "Disabling 'checkout'; enabling 'discovery'",
+  "$ aiplam profile switch finance --yes",
+  "Managed folder: ~/Work/shop",
+  "Disabling 'discovery'; enabling 'finance'",
   "[...]",
-  "  + ~/Workspace/shop/.agents/skills/search-index -> ~/Workspace/shop/search/.agents/skills/search-index",
-  "  + ~/Workspace/shop/.claude/skills/search-index -> ~/Workspace/shop/search/.agents/skills/search-index",
-  "Enabled profiles: 'discovery'.",
+  "  + ~/Work/shop/.agents/skills/billing-invoices -> ~/Work/shop/billing/.agents/skills/billing-invoices",
+  "  + ~/Work/shop/.claude/skills/billing-invoices -> ~/Work/shop/billing/.agents/skills/billing-invoices",
+  "  + ~/Work/shop/.agents/skills/billing-libs-pay -> ~/Work/shop/billing-libs/.agents/skills/billing-libs-pay",
+  "  + ~/Work/shop/.claude/skills/billing-libs-pay -> ~/Work/shop/billing-libs/.agents/skills/billing-libs-pay",
+  "Enabled profiles: 'finance'.",
 ]
 
 [[card]]
 image = "cards/cookbook/switching-clients.png"
+caption = "Each client's skills come from that client's playbook. Switching profiles swaps one client's skills for another's, keeping the common ones."
 page = "docs/cookbook/switching-clients.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/switching-clients/"
 lines = [
-  "$ aiplam profile switch common,globex --yes",
+  "$ aiplam profile switch common,quorvane --yes",
   "Managed folder: ~ (user managed folder)",
-  "Disabling 'initech'; enabling 'globex'",
-  "  - ~/.claude/skills/initech-deploy (profile disabled)",
-  "  - ~/.claude/skills/initech-tickets (profile disabled)",
-  "  + ~/.claude/skills/globex-deploy -> ~/Workspace/globex-ai-playbook/skills/globex-deploy",
-  "Enabled profiles: 'common', 'globex'.",
+  "Disabling 'vandrel'; enabling 'quorvane'",
+  "  - ~/.claude/skills/vandrel-deploy (profile disabled)",
+  "  - ~/.claude/skills/vandrel-tickets (profile disabled)",
+  "  + ~/.claude/skills/quorvane-deploy -> ~/Work/quorvane-ai-playbook/skills/quorvane-deploy",
+  "Enabled profiles: 'common', 'quorvane'.",
 ]
 
 [[card]]
 image = "cards/cookbook/updating-playbooks.png"
+caption = "A playbook is a git repository of skills: check out any version of it, and aiplam update links that version's skills."
 page = "docs/cookbook/updating-playbooks.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/updating-playbooks/"
@@ -90,18 +99,21 @@ lines = [
   "[...]",
   "$ aiplam update",
   "Managed folder: ~ (user managed folder)",
-  "Updating playbook acme of profile 'default' (v1.1.0) from ~/Workspace/acme-ai-playbook",
+  "Updating playbook acme of profile 'default' (v1.1.0) from ~/Work/acme-ai-playbook",
   "  - ~/.claude/skills/acme-style (broken link: its artifact no longer exists)",
-  "  + ~/.claude/skills/acme-logging -> ~/Workspace/acme-ai-playbook/skills/acme-logging",
+  "  + ~/.claude/skills/acme-logging -> ~/Work/acme-ai-playbook/skills/acme-logging",
   "Proceed? [y/N] y",
 ]
 
 [[card]]
 image = "cards/cookbook/sharing-configuration.png"
+caption = "The webshop's repository holds its aiplam configuration. A teammate clones it, clones the playbook it names next to it, and enables the profile: the same skills."
 page = "docs/cookbook/sharing-configuration.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/sharing-configuration/"
 lines = [
+  "$ git clone -q ~/git-server/webshop.git",
+  "[...]",
   "$ git clone -q ~/git-server/acme-ai-playbook.git",
   "$ cd ~/src/webshop",
   "$ aiplam profile enable default --yes",
@@ -114,26 +126,34 @@ lines = [
 
 [[card]]
 image = "cards/cookbook/adopting-playbooks.png"
+caption = "Skills copied by hand into a repository: aiplam refuses to overwrite the copies. Once they are removed, links to the company's playbook take their place."
 page = "docs/cookbook/adopting-playbooks.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/adopting-playbooks/"
 lines = [
-  "$ aiplam add acme ../acme-ai-playbook --yes",
-  "Managed folder: ~/Workspace/webshop",
-  "ERROR: acme-security (skills) of playbook acme (profile 'default'): '~/Workspace/webshop/.claude/skills/acme-security' already exists and is not a link (an identical copy of the artifact: it can be removed)",
-  "ERROR: acme-style (skills) of playbook acme (profile 'default'): '~/Workspace/webshop/.claude/skills/acme-style' already exists and is not a link (it differs from the artifact)",
+  "$ git rm -rq .claude/skills/acme-security .claude/skills/acme-style",
+  "$ aiplam add acme ../acme-ai-playbook",
+  "Managed folder: ~/Work/webshop",
   "[...]",
+  "  + ~/Work/webshop/.claude/skills/acme-security -> ~/Work/acme-ai-playbook/skills/acme-security",
+  "  + ~/Work/webshop/.claude/skills/acme-style -> ~/Work/acme-ai-playbook/skills/acme-style",
+  "Proceed? [y/N] y",
+  "Added acme (profile 'default').",
 ]
 
 [[card]]
 image = "cards/cookbook/agent-formats.png"
+caption = "Each agent wants subagents in its own format: one playbook keeps all three, and aiplam links each one into its agent's folder."
 page = "docs/cookbook/agent-formats.md"
 kind = "cookbook"
 url = "aiplam.arxila.io/cookbook/agent-formats/"
 lines = [
-  "$ aiplam add acme ../acme-ai-playbook --folder 'claude-agents:subagents/claude:acme-*.md' \\",
+  "$ aiplam add acme ../acme-ai-playbook \\",
+  "  --folder 'claude-agents:subagents/claude:acme-*.md' \\",
+  "  --folder 'copilot-agents:subagents/copilot:acme-*.agent.md' \\",
+  "  --folder 'codex-agents:subagents/codex:acme-*.toml'",
   "[...]",
-  "  + ~/Workspace/webshop/.claude/agents/acme-reviewer.md -> ~/Workspace/acme-ai-playbook/subagents/claude/acme-reviewer.md",
-  "  + ~/Workspace/webshop/.github/agents/acme-reviewer.agent.md -> ~/Workspace/acme-ai-playbook/subagents/copilot/acme-reviewer.agent.md",
-  "  + ~/Workspace/webshop/.codex/agents/acme-reviewer.toml -> ~/Workspace/acme-ai-playbook/subagents/codex/acme-reviewer.toml",
+  "  + ~/Work/webshop/.claude/agents/acme-reviewer.md -> ~/Work/acme-ai-playbook/subagents/claude/acme-reviewer.md",
+  "  + ~/Work/webshop/.github/agents/acme-reviewer.agent.md -> ~/Work/acme-ai-playbook/subagents/copilot/acme-reviewer.agent.md",
+  "  + ~/Work/webshop/.codex/agents/acme-reviewer.toml -> ~/Work/acme-ai-playbook/subagents/codex/acme-reviewer.toml",
 ]
