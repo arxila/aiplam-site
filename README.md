@@ -50,7 +50,9 @@ hugo mod get -u arxila.io/site-theme
 The `Build and deploy site` workflow ([`pages.yml`](.github/workflows/pages.yml)) checks out this repository and
 aiplam at the tag of its latest release (or at the ref it is given), builds the site and deploys it to GitHub Pages.
 It runs on demand: in this repository's **Actions** tab, select **Build and deploy site** → **Run workflow** (or
-`gh workflow run pages.yml -R arxila/aiplam-site`, with `-f aiplam_ref=<tag or branch>` for another ref).
+`gh workflow run pages.yml -R arxila/aiplam-site`, with `-f aiplam_ref=<tag or branch>` for another ref). The header
+shows the version presented when it is a release tag (`vX.Y.Z`), and none for a branch. aiplam's `RELEASING.md` runs
+it after each release.
 
 ## License
 
