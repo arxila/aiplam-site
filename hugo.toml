@@ -120,7 +120,11 @@ description = "The example playbooks of the aiplam repository, each with a diffe
 [cascade.target]
 path = "/testdata"
 
-# The menus: Docs in the header; the documentation's pages, in reading order, in the sidebar.
+# The menus: Home and Docs in the header; the documentation's pages, in reading order, in the sidebar.
+[[menus.main]]
+name = "Home"
+pageRef = "/"
+weight = 5
 [[menus.main]]
 name = "Docs"
 pageRef = "/docs"
