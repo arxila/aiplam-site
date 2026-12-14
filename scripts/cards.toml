@@ -13,6 +13,8 @@ title = "aiplam: AI Playbook Manager"
 kind = "links AI playbooks into coding agents"
 url = "aiplam.arxila.io"
 lines = [
+  "$ aiplam add acme .",
+  "Managed folder: ~ (user managed folder)",
   "Adding playbook acme (v1.2.0) from ~/Work/acme-ai-playbook to profile(s) 'default'",
   "[...]",
   "  + ~/.claude/skills/acme-deploy -> ~/Work/acme-ai-playbook/skills/acme-deploy",
