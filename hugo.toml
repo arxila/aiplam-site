@@ -46,7 +46,8 @@ faviconSVG = "icons/favicon.svg"
 appleTouchIcon = "icons/apple-touch-icon.png"
 # The link preview image of pages without their own (static/cards/<page path>.png, made by scripts/make-cards.py).
 card = "cards/aiplam.png"
-# Set by the build from the tag of the aiplam release being presented: HUGO_PARAMS_VERSION, HUGO_PARAMS_REPOSITORY_REF.
+# Set by the build from the aiplam ref being presented: HUGO_PARAMS_REPOSITORY_REF always (links to its files), and
+# HUGO_PARAMS_VERSION (the header badge) only when the ref is a release tag, so that a branch shows no version.
 version = ""
 footer = "aiplam is open-source software by [Arxila OSS](https://arxila.io), distributed under the [Apache License 2.0](https://github.com/arxila/aiplam/blob/HEAD/LICENSE.txt)."
 

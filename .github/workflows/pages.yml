@@ -62,6 +62,11 @@ jobs:
           printf '%s' "$ref" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]*$' || { echo "invalid ref: $ref" >&2; exit 1; }
           echo "aiplam ref: $ref"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          # The version shown in the header: a release tag only, never a branch (such as v1.3/main).
+          version=""
+          if printf '%s' "$ref" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then version="$ref"; fi
+          echo "aiplam version shown: ${version:-none}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       # Side by side, as locally: the site in aiplam-site/, aiplam in aiplam/ (hugo.toml mounts ../aiplam).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -98,12 +103,12 @@ jobs:
       - name: Build
         working-directory: aiplam-site
         env:
-          HUGO_PARAMS_VERSION: ${{ steps.ref.outputs.ref }}
+          HUGO_PARAMS_VERSION: ${{ steps.ref.outputs.version }}
           HUGO_PARAMS_REPOSITORY_REF: ${{ steps.ref.outputs.ref }}
         run: |
           hugo --panicOnWarning --gc --destination "$RUNNER_TEMP/public"
           # The aiplam ref presented, for a later check of whether a newer release needs a rebuild.
-          printf '%s\n' "$HUGO_PARAMS_VERSION" > "$RUNNER_TEMP/public/version.txt"
+          printf '%s\n' "$HUGO_PARAMS_REPOSITORY_REF" > "$RUNNER_TEMP/public/version.txt"
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
