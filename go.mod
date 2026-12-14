@@ -23,4 +23,4 @@ module github.com/arxila/aiplam-site
 // The oldest Go that can fetch the theme (arxila.io/site-theme lives in a folder of arxila/arxila-org).
 go 1.25
 
-require arxila.io/site-theme v0.1.5 // indirect
+require arxila.io/site-theme v0.1.6 // indirect
