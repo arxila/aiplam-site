@@ -36,13 +36,17 @@ flowchart TB
 
 ## Why aiplam
 
-- **Links, not copies.** Each developer keeps one clone of each playbook, at the tag they choose. aiplam links its
-  artifacts where agents read them, so updating is switching the clone to another tag and running `aiplam update`.
-- **Several playbooks / agents.** A company playbook, a team playbook and your own, side by side, for Claude
-  Code, Copilot, Codex and more; profiles switch between scopes, such as clients or areas of a monorepo.
-- **Clean by design.** aiplam only makes and removes links, and the folders that hold them. It never touches what it
-  did not make, never runs git commands that change anything, and links all or nothing.
+- **Links, not copies.** One clone of each playbook, at the version you check out, linked where agents read it.
+  Updating is a checkout and an `aiplam update`.
+- **Many playbooks, many agents.** A company playbook, a team playbook and your own, side by side, for Claude Code,
+  Copilot, Codex and more.
+- **Only what the work needs.** Profiles link only the playbooks of the current client, team or area of work, so
+  agents see fewer, more relevant skills. Switching is one command.
+- **Clean by design.** aiplam only creates and removes its own links, and the folders that hold them, all or nothing.
+  It never changes your playbooks or their checkouts.
 {.cards}
+
+[Learn more](docs/why-aiplam.md) about the problems of sharing playbooks that aiplam solves.
 
 ## Install
 

@@ -84,6 +84,10 @@ description = "Try aiplam in a minute with the example playbooks, in a folder of
 [cascade.target]
 path = "/docs/quick-start"
 [[cascade]]
+description = "The problems of sharing playbooks with coding agents that aiplam solves, and what it does not do."
+[cascade.target]
+path = "/docs/why-aiplam"
+[[cascade]]
 description = "aiplam's concepts: artifacts, playbooks, target folders, profiles, managed folders."
 [cascade.target]
 path = "/docs/concepts"
@@ -134,6 +138,10 @@ weight = 10
 name = "Overview"
 pageRef = "/docs"
 weight = 10
+[[menus.docs]]
+name = "Why aiplam"
+pageRef = "/docs/why-aiplam"
+weight = 15
 [[menus.docs]]
 name = "Install"
 pageRef = "/docs/install"
